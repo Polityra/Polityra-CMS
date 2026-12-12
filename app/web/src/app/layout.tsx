@@ -16,16 +16,16 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: {
-    default: "Polityra CMS — Open-source website builder",
-    template: "%s | Polityra CMS",
+    default: "Polityra Studio — Build it. Own it.",
+    template: "%s | Polityra Studio",
   },
   description:
-    "An open-source, AI-assisted website builder maintained by the Polityra organization. Apache-2.0 licensed and under active development.",
+    "Turn an idea into a real, editable website or application with AI, and keep control of the source code. Open source under Apache-2.0.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full dark antialiased`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-screen flex flex-col">{children}</body>
     </html>
   );
