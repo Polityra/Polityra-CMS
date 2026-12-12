@@ -1,87 +1,180 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils/cn";
+import {
+  communityLink,
+  productLinks,
+  resourceLinks,
+  solutionLinks,
+  type SiteLink,
+} from "./site-links";
 
-const NAV_LINKS = [
-  { label: "Features", href: "/features" },
-  { label: "Open source", href: "/pricing" },
-  { label: "About", href: "/about" },
-  { label: "FAQ", href: "/faq" },
+const MENUS = [
+  { label: "Product", links: productLinks },
+  { label: "Solutions", links: solutionLinks },
+  { label: "Resources", links: resourceLinks },
 ];
+
+function MenuLink({ link, onClick }: { link: SiteLink; onClick?: () => void }) {
+  const props = link.external ? { target: "_blank", rel: "noreferrer" } : {};
+  return (
+    <Link
+      href={link.href}
+      onClick={onClick}
+      {...props}
+      className="group flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-canvas focus-visible:bg-canvas focus-visible:outline-none"
+    >
+      <span className="min-w-0 flex-1">
+        <span className="flex items-center gap-1 text-sm font-medium text-ink">
+          {link.label}
+          {link.external && <ArrowUpRight className="h-3.5 w-3.5 text-muted" aria-hidden="true" />}
+        </span>
+        {link.description && <span className="mt-0.5 block text-[13px] leading-5 text-muted">{link.description}</span>}
+      </span>
+    </Link>
+  );
+}
+
+function NavDropdown({ label, links }: { label: string; links: SiteLink[] }) {
+  const [open, setOpen] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  function show() {
+    window.clearTimeout(timer.current);
+    setOpen(true);
+  }
+  function hideSoon() {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setOpen(false), 120);
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+    function onClick(event: MouseEvent) {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    }
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("mousedown", onClick);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("mousedown", onClick);
+    };
+  }, [open]);
+
+  return (
+    <div ref={rootRef} className="relative" onMouseEnter={show} onMouseLeave={hideSoon}>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="true"
+        onClick={() => setOpen((value) => !value)}
+        className={cn(
+          "inline-flex h-9 items-center gap-1 rounded-full px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt",
+          open ? "bg-ink/[0.06] text-ink" : "text-ink/75 hover:text-ink",
+        )}
+      >
+        {label}
+        <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", open && "rotate-180")} aria-hidden="true" />
+      </button>
+
+      {open && (
+        <div className="absolute left-1/2 top-full z-50 w-[300px] -translate-x-1/2 pt-2">
+          <div className="animate-fade-up rounded-2xl border border-line bg-surface p-1.5 shadow-panel">
+            {links.map((link) => (
+              <MenuLink key={link.label} link={link} onClick={() => setOpen(false)} />
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function NavbarClient({ authenticated }: { authenticated: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  function closeMenu() {
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    // Close the mobile menu whenever the route changes.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setOpen(false);
-  }
+  }, [pathname]);
 
-  function isActive(href: string) {
-    return pathname === href || pathname.startsWith(`${href}/`);
-  }
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-white/[0.07] bg-[#090a0c]/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between px-5 sm:px-6">
-        <Link
-          href="/"
-          onClick={closeMenu}
-          aria-label="Polityra CMS home"
-          className="shrink-0"
-        >
-          <Image
-            src="/images/polityra-cms-logo-dark.png"
-            alt="Polityra CMS"
-            width={1040}
-            height={312}
-            priority
-            unoptimized
-            className="h-8 w-auto"
-          />
-        </Link>
+    <header
+      className={cn(
+        "sticky top-0 z-40 w-full transition-[background-color,border-color,backdrop-filter] duration-200",
+        scrolled || open
+          ? "border-b border-line bg-canvas/85 backdrop-blur-xl"
+          : "border-b border-transparent bg-transparent",
+      )}
+    >
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
+        <Logo onClick={() => setOpen(false)} />
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-7 md:flex">
-          {NAV_LINKS.map((link) => {
-            const active = isActive(link.href);
-
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={active ? "page" : undefined}
-                className={`relative py-1 text-sm transition-colors ${
-                  active ? "text-white" : "text-zinc-400 hover:text-white"
-                }`}
-              >
-                {link.label}
-                <span
-                  className={`absolute -bottom-[23px] left-0 h-px w-full bg-indigo-400 transition-opacity ${
-                    active ? "opacity-100" : "opacity-0"
-                  }`}
-                />
-              </Link>
-            );
-          })}
+        <nav aria-label="Main navigation" className="hidden items-center gap-0.5 md:flex">
+          {MENUS.map((menu) => (
+            <NavDropdown key={menu.label} label={menu.label} links={menu.links} />
+          ))}
+          <a
+            href={communityLink.href}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex h-9 items-center rounded-full px-3 text-sm font-medium text-ink/75 transition-colors hover:text-ink"
+          >
+            {communityLink.label}
+          </a>
+          <Link
+            href="/pricing"
+            aria-current={pathname === "/pricing" ? "page" : undefined}
+            className={cn(
+              "inline-flex h-9 items-center rounded-full px-3 text-sm font-medium transition-colors",
+              pathname === "/pricing" ? "text-ink" : "text-ink/75 hover:text-ink",
+            )}
+          >
+            Pricing
+          </Link>
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
           {authenticated ? (
-            <Button asChild size="sm" className="bg-white text-zinc-950 hover:bg-zinc-200">
+            <Button asChild variant="dark" size="sm" className="rounded-full px-4">
               <Link href="/dashboard">Open workspace</Link>
             </Button>
           ) : (
             <>
-              <Button asChild variant="ghost" size="sm" className="text-zinc-300 hover:bg-white/[0.06] hover:text-white">
-                <Link href="/login">Sign in</Link>
+              <Button asChild variant="outline" size="sm" className="rounded-full bg-transparent px-4">
+                <Link href="/login">Log in</Link>
               </Button>
-              <Button asChild size="sm" className="bg-white text-zinc-950 hover:bg-zinc-200">
-                <Link href="https://github.com/Polityra">GitHub</Link>
+              <Button asChild variant="dark" size="sm" className="rounded-full px-4">
+                <Link href="/signup">Get started</Link>
               </Button>
             </>
           )}
@@ -90,7 +183,7 @@ export function NavbarClient({ authenticated }: { authenticated: boolean }) {
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
-          className="rounded-lg p-2 text-zinc-300 transition-colors hover:bg-white/[0.06] md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-ink/[0.06] md:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-navigation"
@@ -100,45 +193,36 @@ export function NavbarClient({ authenticated }: { authenticated: boolean }) {
       </div>
 
       {open && (
-        <div id="mobile-navigation" className="border-t border-white/[0.07] bg-[#090a0c] px-5 py-4 md:hidden">
-          <nav aria-label="Mobile navigation" className="space-y-1">
-            {NAV_LINKS.map((link) => {
-              const active = isActive(link.href);
-
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={closeMenu}
-                  aria-current={active ? "page" : undefined}
-                  className={`block rounded-lg px-3 py-2.5 text-sm transition-colors ${
-                    active
-                      ? "bg-indigo-400/[0.10] text-white"
-                      : "text-zinc-300 hover:bg-white/[0.05] hover:text-white"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
+        <div
+          id="mobile-navigation"
+          className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-canvas px-5 pb-10 pt-2 md:hidden"
+        >
+          <nav aria-label="Mobile navigation" className="space-y-6">
+            {MENUS.map((menu) => (
+              <div key={menu.label}>
+                <p className="px-3 pb-1 pt-4 text-xs font-medium uppercase tracking-[0.14em] text-muted">{menu.label}</p>
+                {menu.links.map((link) => (
+                  <MenuLink key={link.label} link={link} onClick={() => setOpen(false)} />
+                ))}
+              </div>
+            ))}
+            <div className="border-t border-line pt-4">
+              <MenuLink link={{ label: "Community", href: communityLink.href, external: true }} />
+              <MenuLink link={{ label: "Pricing", href: "/pricing" }} onClick={() => setOpen(false)} />
+            </div>
           </nav>
-          <div className="mt-4 flex gap-2 border-t border-white/[0.07] pt-4">
+          <div className="mt-6 grid grid-cols-2 gap-3">
             {authenticated ? (
-              <>
-                <Button asChild variant="outline" className="flex-1 border-white/10 bg-transparent text-zinc-200 hover:bg-white/[0.06] hover:text-white">
-                  <a href="https://github.com/Polityra" target="_blank" rel="noreferrer">Polityra on GitHub</a>
-                </Button>
-                <Button asChild className="flex-1 bg-white text-zinc-950 hover:bg-zinc-200">
-                  <Link href="/dashboard" onClick={closeMenu}>Open workspace</Link>
-                </Button>
-              </>
+              <Button asChild variant="dark" size="lg" className="col-span-2">
+                <Link href="/dashboard" onClick={() => setOpen(false)}>Open workspace</Link>
+              </Button>
             ) : (
               <>
-                <Button asChild variant="outline" className="flex-1 border-white/10 bg-transparent text-zinc-200 hover:bg-white/[0.06] hover:text-white">
-                  <Link href="/login" onClick={closeMenu}>Sign in</Link>
+                <Button asChild variant="outline" size="lg">
+                  <Link href="/login" onClick={() => setOpen(false)}>Log in</Link>
                 </Button>
-                <Button asChild className="flex-1 bg-white text-zinc-950 hover:bg-zinc-200">
-                  <Link href="https://github.com/Polityra" onClick={closeMenu}>Github</Link>
+                <Button asChild variant="dark" size="lg">
+                  <Link href="/signup" onClick={() => setOpen(false)}>Get started</Link>
                 </Button>
               </>
             )}
