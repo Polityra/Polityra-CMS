@@ -7,7 +7,7 @@ const sections: LegalSection[] = [
   {
     title: "Each deployment has its own operator",
     paragraphs: [
-      "Polityra CMS is open-source software that can be run in different environments. The operator of the instance you use determines what information is collected, where it is stored, how long it is retained, and how to make a privacy request.",
+      "Polityra Studio is open-source software that can be run in different environments. The operator of the instance you use determines what information is collected, where it is stored, how long it is retained, and how to make a privacy request.",
       "If you use a hosted instance, consult the privacy information provided by that service's operator. If you self-host, review your own deployment, database, logs, and configured services.",
     ],
   },
@@ -32,7 +32,7 @@ export default function Page() {
       eyebrow='Project policy'
       title='Privacy policy'
       updated='November 12, 2026'
-      intro="Polityra CMS is open-source software. This overview explains why privacy practices depend on the particular deployment you use; it cannot replace an instance operator's privacy notice."
+      intro="Polityra Studio is open-source software. This overview explains why privacy practices depend on the particular deployment you use; it cannot replace an instance operator's privacy notice."
       sections={sections}
       footerLink={{ href: '/contact', label: 'Find project contact channels' }}
     />

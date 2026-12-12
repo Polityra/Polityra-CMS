@@ -2,7 +2,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
@@ -22,6 +21,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
+import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { Avatar } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils/cn";
@@ -184,27 +184,19 @@ export function SidebarNav({
   return (
     <aside
       className={cn(
-        "fixed inset-y-0 left-0 z-50 flex h-screen w-64 shrink-0 flex-col overflow-hidden border-r border-white/[0.07] bg-[#090a0c] text-zinc-100 transition-transform duration-200 lg:sticky lg:top-0 lg:translate-x-0",
+        "fixed inset-y-0 left-0 z-50 flex h-screen w-64 shrink-0 flex-col overflow-hidden border-r border-line bg-surface text-ink transition-transform duration-200 lg:sticky lg:top-0 lg:translate-x-0",
         mobileOpen ? "translate-x-0" : "-translate-x-full",
       )}
     >
       {/* Brand */}
       <Link
         href="/"
-        aria-label="Polityra CMS home"
+        aria-label="Polityra Studio home"
         onClick={onNavigate}
-        className="group flex h-[65px] shrink-0 items-center gap-3 border-b border-white/[0.07] px-5 transition-colors hover:bg-white/[0.02]"
+        className="group flex h-[65px] shrink-0 items-center gap-3 border-b border-line px-5 transition-colors hover:bg-canvas"
       >
-        <Image
-          src="/images/polityra-cms-logo-dark.png"
-          alt="Polityra CMS"
-          width={1040}
-          height={312}
-          priority
-          unoptimized
-          className="h-7 w-auto"
-        />
-        <ChevronRight className="ml-auto h-4 w-4 text-zinc-600 transition-colors group-hover:text-zinc-300" />
+        <Logo href={null} />
+        <ChevronRight className="ml-auto h-4 w-4 text-muted/50 transition-colors group-hover:text-muted" />
       </Link>
 
       {/* Navigation */}
@@ -212,7 +204,7 @@ export function SidebarNav({
         aria-label="Main navigation"
         className="flex-1 space-y-1 overflow-y-auto px-3 py-5"
       >
-        <p className="mb-3 px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-600">
+        <p className="mb-3 px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted/70">
           Workspace
         </p>
 
@@ -230,21 +222,19 @@ export function SidebarNav({
               className={cn(
                 "group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-medium transition-colors duration-150",
                 isActive
-                  ? "border border-white/[0.08] bg-white/[0.06] text-white"
-                  : "border border-transparent text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100",
+                  ? "bg-cobalt-50 text-cobalt-700"
+                  : "text-muted hover:bg-ink/[0.04] hover:text-ink",
               )}
             >
               {isActive && (
-                <span className="absolute bottom-2 left-0 top-2 w-[2px] rounded-r-full bg-indigo-300" />
+                <span className="absolute bottom-2 left-0 top-2 w-[2px] rounded-r-full bg-cobalt" />
               )}
 
               <NavIcon
                 Icon={IconComponent}
                 className={cn(
                   "transition-colors",
-                  isActive
-                    ? "text-indigo-200"
-                    : "text-zinc-500 group-hover:text-zinc-200",
+                  isActive ? "text-cobalt" : "text-muted/70 group-hover:text-ink",
                 )}
               />
 
@@ -253,7 +243,7 @@ export function SidebarNav({
               </span>
 
               {isActive && (
-                <span className="h-1.5 w-1.5 rounded-full bg-indigo-300" />
+                <span className="h-1.5 w-1.5 rounded-full bg-cobalt" />
               )}
             </Link>
           );
@@ -261,11 +251,11 @@ export function SidebarNav({
       </nav>
 
       {/* Account */}
-      <div className="shrink-0 border-t border-white/[0.07] p-3">
+      <div className="shrink-0 border-t border-line p-3">
         {logoutError && (
           <div
             role="alert"
-            className="mb-3 rounded-xl border border-red-500/20 bg-red-500/[0.06] px-3 py-2.5 text-xs leading-5 text-red-300"
+            className="mb-3 rounded-xl bg-danger-soft px-3 py-2.5 text-xs leading-5 text-danger"
           >
             {logoutError}
           </div>
@@ -274,7 +264,7 @@ export function SidebarNav({
         <Link
           href={profileHref ?? "#"}
           aria-label="Open profile"
-          className="mb-2 flex items-center gap-3 rounded-lg border border-white/[0.07] bg-white/[0.025] p-3 transition-colors hover:bg-white/[0.05]"
+          className="mb-2 flex items-center gap-3 rounded-xl border border-line bg-canvas p-3 transition-colors hover:border-line-strong"
           onClick={(event) => {
             onNavigate?.();
             if (!profileHref) event.preventDefault();
@@ -282,24 +272,24 @@ export function SidebarNav({
         >
           <div className="relative shrink-0">
             <Avatar src={null} alt={resolvedUser?.name ?? "Account"} />
-            <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#0d0e12] bg-emerald-400" />
+            <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-canvas bg-ok" />
           </div>
 
           {/* Fixed-height block so nothing shifts when the user loads */}
           <div className="min-w-0 flex-1">
             {resolvedUser ? (
               <>
-                <p className="truncate text-[13px] font-medium text-zinc-200">
+                <p className="truncate text-[13px] font-medium text-ink">
                   {resolvedUser.name}
                 </p>
-                <p className="mt-0.5 truncate text-[11px] text-zinc-500">
+                <p className="mt-0.5 truncate text-[11px] text-muted">
                   {resolvedUser.email}
                 </p>
               </>
             ) : (
               <div aria-hidden="true">
-                <div className="h-[13px] w-24 animate-pulse rounded bg-white/[0.08]" />
-                <div className="mt-1.5 h-[11px] w-32 animate-pulse rounded bg-white/[0.05]" />
+                <div className="h-[13px] w-24 animate-pulse rounded bg-line" />
+                <div className="mt-1.5 h-[11px] w-32 animate-pulse rounded bg-line" />
               </div>
             )}
           </div>
@@ -309,7 +299,7 @@ export function SidebarNav({
           type="button"
           variant="ghost"
           size="sm"
-          className="h-9 w-full justify-start gap-2.5 rounded-xl px-3 text-xs font-medium text-zinc-500 transition-colors hover:bg-red-500/[0.07] hover:text-red-300"
+          className="h-9 w-full justify-start gap-2.5 rounded-xl px-3 text-xs font-medium text-muted transition-colors hover:bg-danger-soft hover:text-danger"
           onClick={handleLogout}
           disabled={loggingOut}
         >
@@ -322,8 +312,8 @@ export function SidebarNav({
           {loggingOut ? "Signing out..." : "Sign out"}
         </Button>
 
-        <p className="px-3 pb-1 pt-3 text-[10px] text-zinc-700">
-          Polityra CMS
+        <p className="px-3 pb-1 pt-3 text-[10px] text-muted/60">
+          Polityra Studio
         </p>
       </div>
     </aside>

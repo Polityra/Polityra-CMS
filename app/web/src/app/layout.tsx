@@ -23,6 +23,8 @@ export const metadata: Metadata = {
     "Turn an idea into a real, editable website or application with AI, and keep control of the source code. Open source under Apache-2.0.",
 };
 
+
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>

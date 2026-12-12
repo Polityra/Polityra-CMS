@@ -6,7 +6,7 @@ export const metadata = pageMetadata(publicPages.cookies);
 const sections: LegalSection[] = [
   {
     title: "Cookies depend on the deployment",
-    paragraphs: ["Polityra CMS is open-source software and can be deployed with different authentication, hosting, and analytics configurations. The operator of the instance you use determines which cookies or similar browser storage are set and how they are used."],
+    paragraphs: ["Polityra Studio is open-source software and can be deployed with different authentication, hosting, and analytics configurations. The operator of the instance you use determines which cookies or similar browser storage are set and how they are used."],
   },
   {
     title: "Check the instance you use",
@@ -24,7 +24,7 @@ export default function Page() {
       eyebrow='Project policy'
       title='Cookie policy'
       updated='November 12, 2026'
-      intro='There is no single cookie configuration for every Polityra CMS deployment. This overview explains what to check for the specific instance you use.'
+      intro='There is no single cookie configuration for every Polityra Studio deployment. This overview explains what to check for the specific instance you use.'
       sections={sections}
       footerLink={{ href: '/privacy', label: 'Read the privacy policy' }}
     />

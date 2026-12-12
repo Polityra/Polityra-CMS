@@ -7,7 +7,7 @@ const sections: LegalSection[] = [
   {
     title: "Open-source license",
     paragraphs: [
-      "The Polityra CMS source code is distributed under the Apache License 2.0. That license governs use of the code; it does not by itself define the terms of a separately hosted service.",
+      "The Polityra Studio source code is distributed under the Apache License 2.0. That license governs use of the code; it does not by itself define the terms of a separately hosted service.",
     ],
   },
   {
@@ -27,7 +27,7 @@ const sections: LegalSection[] = [
   {
     title: "Availability and development",
     paragraphs: [
-      "Polityra CMS is under active development. Features may change, be incomplete, or be unavailable in a particular build. Do not rely on roadmap items or assume that a hosted service, deployment workflow, or service-level commitment is provided by the open-source project.",
+      "Polityra Studio is under active development. Features may change, be incomplete, or be unavailable in a particular build. Do not rely on roadmap items or assume that a hosted service, deployment workflow, or service-level commitment is provided by the open-source project.",
     ],
   },
 ];

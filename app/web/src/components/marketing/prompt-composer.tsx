@@ -182,7 +182,7 @@ export function PromptComposer({
           )}
         />
 
-        <div className="mt-3 flex items-center justify-between gap-3">
+        <div className="mt-1 flex items-center justify-between gap-3">
           <DropdownMenu>
             <DropdownMenuTrigger
               disabled={loading}

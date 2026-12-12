@@ -80,9 +80,13 @@ const DropdownMenuSubTrigger = React.forwardRef<HTMLDivElement, React.ComponentP
   </DropdownMenuPrimitive.SubTrigger>
 ));
 
+DropdownMenuSubTrigger.displayName = "DropdownMenuSubTrigger";
+
 const DropdownMenuSubContent = React.forwardRef<HTMLDivElement, React.ComponentProps<typeof DropdownMenuPrimitive.SubContent>>(({ className, ...props }, ref) => (
   <DropdownMenuPrimitive.SubContent ref={ref} className={cn("z-50 min-w-[8rem] overflow-hidden rounded-lg border border-line bg-surface p-1 shadow-panel data-[state=open]:animate-in animate-in fade-in-0 slide-in-from-left-1", className)} {...props} />
 ));
+
+DropdownMenuSubContent.displayName = "DropdownMenuSubContent";
 
 export {
   DropdownMenu,

@@ -62,7 +62,7 @@ export function AppShell({ sidebarItems, user, children }: AppShellProps) {
   }, [mobileNavOpen]);
 
   return (
-    <div className="flex min-h-screen w-full bg-[#090a0c] text-zinc-100">
+    <div className="flex min-h-screen w-full bg-canvas text-ink">
       {/* Mobile backdrop */}
       <button
         type="button"
@@ -70,7 +70,7 @@ export function AppShell({ sidebarItems, user, children }: AppShellProps) {
         tabIndex={mobileNavOpen ? 0 : -1}
         onClick={() => setMobileNavOpen(false)}
         className={cn(
-          "fixed inset-0 z-40 bg-black/60 backdrop-blur-[2px] transition-opacity duration-200 lg:hidden",
+          "fixed inset-0 z-40 bg-ink/40 backdrop-blur-[2px] transition-opacity duration-200 lg:hidden",
           mobileNavOpen ? "opacity-100" : "pointer-events-none opacity-0",
         )}
       />
@@ -84,7 +84,7 @@ export function AppShell({ sidebarItems, user, children }: AppShellProps) {
 
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
         {/* Top bar: menu button on mobile, page title everywhere */}
-        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-3 border-b border-white/[0.07] bg-[#090a0c]/85 px-4 backdrop-blur-xl sm:px-6 lg:h-[65px] lg:px-8">
+        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-3 border-b border-line bg-canvas/85 px-4 backdrop-blur-xl sm:px-6 lg:h-[65px] lg:px-8">
           <Button
             type="button"
             variant="ghost"
@@ -92,16 +92,16 @@ export function AppShell({ sidebarItems, user, children }: AppShellProps) {
             aria-label="Open navigation"
             aria-expanded={mobileNavOpen}
             onClick={() => setMobileNavOpen(true)}
-            className="-ml-2 text-zinc-300 hover:bg-white/[0.06] hover:text-white lg:hidden"
+            className="-ml-2 text-muted hover:text-ink lg:hidden"
           >
             <Menu className="h-5 w-5" />
           </Button>
 
           <div className="min-w-0">
-            <p className="hidden text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-600 lg:block">
-              Polityra CMS
+            <p className="hidden text-[10px] font-semibold uppercase tracking-[0.18em] text-muted/70 lg:block">
+              Polityra Studio
             </p>
-            <h1 className="truncate text-sm font-semibold tracking-tight text-white lg:mt-0.5 lg:text-[15px]">
+            <h1 className="truncate text-sm font-semibold tracking-tight text-ink lg:mt-0.5 lg:text-[15px]">
               {pageTitle}
             </h1>
           </div>
